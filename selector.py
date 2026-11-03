@@ -1,5 +1,6 @@
 import FreeSimpleGUI as sg
 import pandas as pd
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -447,9 +448,10 @@ def handle_launch_bonsai(values, window, state: ExperimentState):
         base_path = str(OUTPUT_DIR)
         rat_name = state.rat_name or 'test'
         launch_args = [str(script_path), base_path, rat_name]
+        launch_env = os.environ.copy()
         if values.get('ephys', False):
-            launch_args.append(state.ephys_channels)
-        subprocess.run(launch_args, check=True)
+            launch_env['DATA_ACQUISITION_EPHYS_CHANNELS'] = state.ephys_channels
+        subprocess.run(launch_args, check=True, env=launch_env)
         sg.popup('Bonsai launched successfully')
     except Exception as e:
         sg.popup_error(f'Error launching Bonsai: {e}')
