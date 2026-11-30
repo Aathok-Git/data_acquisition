@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<VisualizerLayout Version="2.9.0">
+<VisualizerLayout Version="2.9.1">
   <WindowSettings Index="28">
     <NestedLayout>
       <WindowSettings Index="3">
@@ -110,30 +110,30 @@
     <NestedLayout>
       <WindowSettings Index="5">
         <NestedLayout>
-          <WindowSettings Index="27">
+          <WindowSettings Index="29">
             <Location>
-              <X>234</X>
-              <Y>234</Y>
+              <X>179</X>
+              <Y>205</Y>
             </Location>
             <Size>
-              <Width>510</Width>
-              <Height>569</Height>
+              <Width>630</Width>
+              <Height>577</Height>
             </Size>
             <VisualizerTypeName>Bonsai.Gui.TabControlVisualizer</VisualizerTypeName>
             <VisualizerSettings>
               <TabControlVisualizer>
                 <MashupSettings>
-                  <Source>19</Source>
+                  <Source>20</Source>
                   <VisualizerTypeName>Bonsai.Gui.GroupBoxVisualizer</VisualizerTypeName>
                   <VisualizerSettings>
                     <GroupBoxVisualizer>
                       <MashupSettings>
-                        <Source>17</Source>
+                        <Source>18</Source>
                         <VisualizerTypeName>Bonsai.Ephys.Design.WaveformVisualizer</VisualizerTypeName>
                         <VisualizerSettings>
                           <WaveformVisualizer>
                             <ColorTheme>Light</ColorTheme>
-                            <ChannelHeight>20</ChannelHeight>
+                            <ChannelHeight>32</ChannelHeight>
                             <Timebase>2</Timebase>
                             <ColorGrouping>1</ColorGrouping>
                             <UseFixedRange>false</UseFixedRange>
@@ -145,17 +145,17 @@
                   </VisualizerSettings>
                 </MashupSettings>
                 <MashupSettings>
-                  <Source>25</Source>
+                  <Source>27</Source>
                   <VisualizerTypeName>Bonsai.Gui.GroupBoxVisualizer</VisualizerTypeName>
                   <VisualizerSettings>
                     <GroupBoxVisualizer>
                       <MashupSettings>
-                        <Source>23</Source>
+                        <Source>25</Source>
                         <VisualizerTypeName>Bonsai.Ephys.Design.WaveformVisualizer</VisualizerTypeName>
                         <VisualizerSettings>
                           <WaveformVisualizer>
                             <ColorTheme>Light</ColorTheme>
-                            <ChannelHeight>20</ChannelHeight>
+                            <ChannelHeight>32</ChannelHeight>
                             <Timebase>2</Timebase>
                             <ColorGrouping>1</ColorGrouping>
                             <UseFixedRange>false</UseFixedRange>
