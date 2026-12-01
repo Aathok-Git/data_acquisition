@@ -7,6 +7,13 @@ setlocal enabledelayedexpansion
 REM Get the directory where this script is located
 cd /d "%~dp0"
 
+REM The selector window loads this icon from the project directory
+if not exist "%~dp0icon.ico" (
+    echo Error: Required GUI icon not found: "%~dp0icon.ico"
+    pause
+    exit /b 1
+)
+
 REM Activate conda environment and run selector.py
 set "TEMP_OUTPUT=%TEMP%\conda_activate_output.txt"
 call conda activate data_acquisition >"%TEMP_OUTPUT%" 2>&1

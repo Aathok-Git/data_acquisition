@@ -18,6 +18,7 @@ COM_PORT = 'COM4'
 BAUD_RATE = 115200
 SERIAL_TIMEOUT = 2
 SCRIPTS_DIR = Path(__file__).parent / 'scripts'
+APP_ICON_PATH = Path(__file__).resolve().with_name('icon.ico')
 DEFAULT_EPHYS_CHANNELS = '0,1,2,3,4,5,6,7'
 VALID_EPHYS_CHANNELS = set(range(32))
 
@@ -462,7 +463,7 @@ def main():
     sg.theme('DarkBlue2')
 
     layout = create_layout()
-    window = sg.Window('Data Acquisition', layout)
+    window = sg.Window('Data Acquisition', layout, icon=str(APP_ICON_PATH))
     state = ExperimentState()
     # Track the experiments CSV file in use (defaults to configured EXPERIMENTS)
     current_experiments: Path = Path(EXPERIMENTS)

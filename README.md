@@ -137,6 +137,7 @@ setup_experiment.bat
 ```
 
 This activates the project conda environment and launches `selector.py`.
+The selector window uses `icon.ico` from the project directory.
 
 ### Manual start
 
