@@ -109,15 +109,28 @@
   <WindowSettings Index="41">
     <NestedLayout>
       <WindowSettings Index="5">
+        <Visible>false</Visible>
+        <Location>
+          <X>26</X>
+          <Y>26</Y>
+        </Location>
+        <Size>
+          <Width>336</Width>
+          <Height>65</Height>
+        </Size>
+        <VisualizerTypeName>Bonsai.Design.ObjectTextVisualizer</VisualizerTypeName>
+        <VisualizerSettings>
+          <ObjectTextVisualizer />
+        </VisualizerSettings>
         <NestedLayout>
           <WindowSettings Index="19">
             <Location>
-              <X>104</X>
-              <Y>208</Y>
+              <X>51</X>
+              <Y>146</Y>
             </Location>
             <Size>
-              <Width>585</Width>
-              <Height>732</Height>
+              <Width>638</Width>
+              <Height>785</Height>
             </Size>
             <VisualizerTypeName>Bonsai.Gui.TableLayoutPanelVisualizer</VisualizerTypeName>
             <VisualizerSettings>

@@ -186,7 +186,7 @@
                   </Expression>
                   <Expression xsi:type="scr:ExpressionTransform">
                     <scr:Name>Calculate Scale</scr:Name>
-                    <scr:Expression>255.0 / Math.Max(System.Convert.ToDouble(System.Convert.ToSingle(it.Item1)) - Math.Min(System.Convert.ToDouble(System.Convert.ToSingle(it.Item1)), System.Convert.ToDouble(System.Convert.ToSingle(it.Item2))), 0.000000000001)</scr:Expression>
+                    <scr:Expression>255.0 / Math.Max(System.Convert.ToDouble(System.Convert.ToSingle(it.Item1)) - System.Convert.ToDouble(System.Convert.ToSingle(it.Item2)), 0.01)</scr:Expression>
                   </Expression>
                   <Expression xsi:type="PropertyMapping">
                     <PropertyMappings>
@@ -195,7 +195,7 @@
                   </Expression>
                   <Expression xsi:type="scr:ExpressionTransform">
                     <scr:Name>Calculate Shift</scr:Name>
-                    <scr:Expression>-Math.Min(System.Convert.ToDouble(System.Convert.ToSingle(it.Item1)), System.Convert.ToDouble(System.Convert.ToSingle(it.Item2))) * (255.0 / Math.Max(System.Convert.ToDouble(System.Convert.ToSingle(it.Item1)) - Math.Min(System.Convert.ToDouble(System.Convert.ToSingle(it.Item1)), System.Convert.ToDouble(System.Convert.ToSingle(it.Item2))), 0.000000000001))</scr:Expression>
+                    <scr:Expression>-System.Convert.ToDouble(System.Convert.ToSingle(it.Item2)) * (255.0 / Math.Max(System.Convert.ToDouble(System.Convert.ToSingle(it.Item1)) - System.Convert.ToDouble(System.Convert.ToSingle(it.Item2)), 0.01))</scr:Expression>
                   </Expression>
                   <Expression xsi:type="PropertyMapping">
                     <PropertyMappings>
@@ -359,7 +359,7 @@
             </Expression>
             <Expression xsi:type="Combinator">
               <Combinator xsi:type="dsp:MatrixWriter">
-                <dsp:Path>..\data\experiment_results\test\2026-11-30\17-41-41\Miniscope\ucla-miniscope-v4-clock.raw</dsp:Path>
+                <dsp:Path>..\data\experiment_results\test\2026-12-1\14-6-6\Miniscope\ucla-miniscope-v4-clock.raw</dsp:Path>
                 <dsp:Suffix>None</dsp:Suffix>
                 <dsp:Overwrite>false</dsp:Overwrite>
                 <dsp:Layout>ColumnMajor</dsp:Layout>
@@ -417,7 +417,7 @@
                   </Expression>
                   <Expression xsi:type="Combinator">
                     <Combinator xsi:type="ffmpeg:VideoWriter">
-                      <ffmpeg:FileName>..\data\experiment_results\test\2026-11-30\17-41-41\Miniscope\.avi</ffmpeg:FileName>
+                      <ffmpeg:FileName>..\data\experiment_results\test\2026-12-1\14-6-6\Miniscope\.avi</ffmpeg:FileName>
                       <ffmpeg:Suffix>FileCount</ffmpeg:Suffix>
                       <ffmpeg:Overwrite>false</ffmpeg:Overwrite>
                       <ffmpeg:FrameRate>60</ffmpeg:FrameRate>
@@ -467,7 +467,7 @@
               </PropertyMappings>
             </Expression>
             <Expression xsi:type="io:CsvWriter">
-              <io:FileName>..\data\experiment_results\test\2026-11-30\17-41-41\Miniscope\port_status.csv</io:FileName>
+              <io:FileName>..\data\experiment_results\test\2026-12-1\14-6-6\Miniscope\port_status.csv</io:FileName>
               <io:Append>false</io:Append>
               <io:Overwrite>false</io:Overwrite>
               <io:Suffix>None</io:Suffix>
@@ -517,7 +517,7 @@
               </PropertyMappings>
             </Expression>
             <Expression xsi:type="io:CsvWriter">
-              <io:FileName>..\data\experiment_results\test\2026-11-30\17-41-41\Miniscope\bno055.csv</io:FileName>
+              <io:FileName>..\data\experiment_results\test\2026-12-1\14-6-6\Miniscope\bno055.csv</io:FileName>
               <io:Append>false</io:Append>
               <io:Overwrite>false</io:Overwrite>
               <io:Suffix>None</io:Suffix>
