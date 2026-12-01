@@ -1,9 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<WorkflowBuilder Version="2.9.0"
+<WorkflowBuilder Version="2.9.1"
                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                  xmlns:rx="clr-namespace:Bonsai.Reactive;assembly=Bonsai.Core"
                  xmlns:onix1="clr-namespace:OpenEphys.Onix1;assembly=OpenEphys.Onix1"
                  xmlns:dsp="clr-namespace:Bonsai.Dsp;assembly=Bonsai.Dsp"
+                 xmlns:p1="clr-namespace:OpenEphys.Miniscope;assembly=OpenEphys.Miniscope"
                  xmlns:scr="clr-namespace:Bonsai.Scripting.Expressions;assembly=Bonsai.Scripting.Expressions"
                  xmlns:cv="clr-namespace:Bonsai.Vision;assembly=Bonsai.Vision"
                  xmlns:gui="clr-namespace:Bonsai.Gui;assembly=Bonsai.Gui"
@@ -61,31 +62,52 @@
                   <Expression xsi:type="WorkflowInput">
                     <Name>Source1</Name>
                   </Expression>
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="dsp:ConvertScale">
-                      <dsp:Depth>F32</dsp:Depth>
-                      <dsp:Scale>0.0039215686</dsp:Scale>
-                      <dsp:Shift>0</dsp:Shift>
-                    </Combinator>
+                  <Expression xsi:type="Disable">
+                    <Builder xsi:type="Combinator">
+                      <Combinator xsi:type="dsp:ConvertScale">
+                        <dsp:Depth>F32</dsp:Depth>
+                        <dsp:Scale>0.0039215686</dsp:Scale>
+                        <dsp:Shift>0</dsp:Shift>
+                      </Combinator>
+                    </Builder>
+                  </Expression>
+                  <Expression xsi:type="Disable">
+                    <Builder xsi:type="Combinator">
+                      <Combinator xsi:type="dsp:RunningAverage">
+                        <dsp:Alpha>0.01</dsp:Alpha>
+                      </Combinator>
+                    </Builder>
+                  </Expression>
+                  <Expression xsi:type="Disable">
+                    <Builder xsi:type="Combinator">
+                      <Combinator xsi:type="rx:Zip" />
+                    </Builder>
+                  </Expression>
+                  <Expression xsi:type="Disable">
+                    <Builder xsi:type="Subtract" />
+                  </Expression>
+                  <Expression xsi:type="Disable">
+                    <Builder xsi:type="Combinator">
+                      <Combinator xsi:type="rx:Zip" />
+                    </Builder>
+                  </Expression>
+                  <Expression xsi:type="Disable">
+                    <Builder xsi:type="Divide" />
+                  </Expression>
+                  <Expression xsi:type="Disable">
+                    <Builder xsi:type="Combinator">
+                      <Combinator xsi:type="dsp:ConvertScale">
+                        <dsp:Depth>U8</dsp:Depth>
+                        <dsp:Scale>255</dsp:Scale>
+                        <dsp:Shift>0</dsp:Shift>
+                      </Combinator>
+                    </Builder>
                   </Expression>
                   <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="dsp:RunningAverage">
-                      <dsp:Alpha>0.01</dsp:Alpha>
-                    </Combinator>
-                  </Expression>
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="rx:Zip" />
-                  </Expression>
-                  <Expression xsi:type="Subtract" />
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="rx:Zip" />
-                  </Expression>
-                  <Expression xsi:type="Divide" />
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="dsp:ConvertScale">
-                      <dsp:Depth>U8</dsp:Depth>
-                      <dsp:Scale>255</dsp:Scale>
-                      <dsp:Shift>0</dsp:Shift>
+                    <Combinator xsi:type="p1:DeltaFOverF">
+                      <p1:BackgroundFrames>100</p1:BackgroundFrames>
+                      <p1:BackgroundThreshold>20</p1:BackgroundThreshold>
+                      <p1:Sigma>2</p1:Sigma>
                     </Combinator>
                   </Expression>
                   <Expression xsi:type="Combinator">
@@ -100,11 +122,15 @@
                   <Expression xsi:type="scr:ExpressionTransform">
                     <scr:Expression>it.Item2 ? it.Item1.Item2 : it.Item1.Item1</scr:Expression>
                   </Expression>
+                  <Expression xsi:type="Combinator">
+                    <Combinator xsi:type="cv:Normalize" />
+                  </Expression>
                   <Expression xsi:type="WorkflowOutput" />
                 </Nodes>
                 <Edges>
                   <Edge From="0" To="1" Label="Source1" />
                   <Edge From="0" To="8" Label="Source1" />
+                  <Edge From="0" To="9" Label="Source1" />
                   <Edge From="1" To="2" Label="Source1" />
                   <Edge From="1" To="3" Label="Source1" />
                   <Edge From="2" To="3" Label="Source2" />
@@ -113,11 +139,89 @@
                   <Edge From="4" To="5" Label="Source1" />
                   <Edge From="5" To="6" Label="Source1" />
                   <Edge From="6" To="7" Label="Source1" />
-                  <Edge From="7" To="8" Label="Source2" />
-                  <Edge From="8" To="10" Label="Source1" />
-                  <Edge From="9" To="10" Label="Source2" />
-                  <Edge From="10" To="11" Label="Source1" />
+                  <Edge From="8" To="9" Label="Source2" />
+                  <Edge From="9" To="11" Label="Source1" />
+                  <Edge From="10" To="11" Label="Source2" />
                   <Edge From="11" To="12" Label="Source1" />
+                  <Edge From="12" To="13" Label="Source1" />
+                  <Edge From="13" To="14" Label="Source1" />
+                </Edges>
+              </Workflow>
+            </Expression>
+            <Expression xsi:type="gui:SliderBuilder">
+              <gui:Name>A</gui:Name>
+              <gui:Enabled>true</gui:Enabled>
+              <gui:Visible>true</gui:Visible>
+              <gui:Font>Microsoft Sans Serif, 8.25pt</gui:Font>
+              <gui:Minimum>0</gui:Minimum>
+              <gui:Maximum>1</gui:Maximum>
+              <gui:DecimalPlaces>2</gui:DecimalPlaces>
+              <gui:Value>1</gui:Value>
+            </Expression>
+            <Expression xsi:type="gui:SliderBuilder">
+              <gui:Name>B</gui:Name>
+              <gui:Enabled>true</gui:Enabled>
+              <gui:Visible>true</gui:Visible>
+              <gui:Font>Microsoft Sans Serif, 8.25pt</gui:Font>
+              <gui:Minimum>0</gui:Minimum>
+              <gui:Maximum>1</gui:Maximum>
+              <gui:DecimalPlaces>2</gui:DecimalPlaces>
+              <gui:Value>0</gui:Value>
+            </Expression>
+            <Expression xsi:type="GroupWorkflow">
+              <Name>Implement A/B Value</Name>
+              <Workflow>
+                <Nodes>
+                  <Expression xsi:type="WorkflowInput">
+                    <Name>Source1</Name>
+                  </Expression>
+                  <Expression xsi:type="WorkflowInput">
+                    <Name>Source2</Name>
+                  </Expression>
+                  <Expression xsi:type="WorkflowInput">
+                    <Name>Source3</Name>
+                  </Expression>
+                  <Expression xsi:type="Combinator">
+                    <Combinator xsi:type="rx:CombineLatest" />
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Name>Calculate Scale</scr:Name>
+                    <scr:Expression>255.0 / Math.Max(System.Convert.ToDouble(System.Convert.ToSingle(it.Item1)) - Math.Min(System.Convert.ToDouble(System.Convert.ToSingle(it.Item1)), System.Convert.ToDouble(System.Convert.ToSingle(it.Item2))), 0.000000000001)</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="PropertyMapping">
+                    <PropertyMappings>
+                      <Property Name="Scale" />
+                    </PropertyMappings>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Name>Calculate Shift</scr:Name>
+                    <scr:Expression>-Math.Min(System.Convert.ToDouble(System.Convert.ToSingle(it.Item1)), System.Convert.ToDouble(System.Convert.ToSingle(it.Item2))) * (255.0 / Math.Max(System.Convert.ToDouble(System.Convert.ToSingle(it.Item1)) - Math.Min(System.Convert.ToDouble(System.Convert.ToSingle(it.Item1)), System.Convert.ToDouble(System.Convert.ToSingle(it.Item2))), 0.000000000001))</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="PropertyMapping">
+                    <PropertyMappings>
+                      <Property Name="Shift" />
+                    </PropertyMappings>
+                  </Expression>
+                  <Expression xsi:type="Combinator">
+                    <Combinator xsi:type="dsp:ConvertScale">
+                      <dsp:Depth>U8</dsp:Depth>
+                      <dsp:Scale>255</dsp:Scale>
+                      <dsp:Shift>-0</dsp:Shift>
+                    </Combinator>
+                  </Expression>
+                  <Expression xsi:type="WorkflowOutput" />
+                </Nodes>
+                <Edges>
+                  <Edge From="0" To="8" Label="Source1" />
+                  <Edge From="1" To="3" Label="Source1" />
+                  <Edge From="2" To="3" Label="Source2" />
+                  <Edge From="3" To="4" Label="Source1" />
+                  <Edge From="3" To="6" Label="Source1" />
+                  <Edge From="4" To="5" Label="Source1" />
+                  <Edge From="5" To="8" Label="Source2" />
+                  <Edge From="6" To="7" Label="Source1" />
+                  <Edge From="7" To="8" Label="Source3" />
+                  <Edge From="8" To="9" Label="Source1" />
                 </Edges>
               </Workflow>
             </Expression>
@@ -168,83 +272,6 @@
                   <Edge From="4" To="5" Label="Source2" />
                   <Edge From="5" To="6" Label="Source1" />
                   <Edge From="6" To="7" Label="Source1" />
-                </Edges>
-              </Workflow>
-            </Expression>
-            <Expression xsi:type="gui:SliderBuilder">
-              <gui:Name>A</gui:Name>
-              <gui:Enabled>true</gui:Enabled>
-              <gui:Visible>true</gui:Visible>
-              <gui:Font>Microsoft Sans Serif, 8.25pt</gui:Font>
-              <gui:Minimum>0</gui:Minimum>
-              <gui:Maximum>1</gui:Maximum>
-              <gui:DecimalPlaces>2</gui:DecimalPlaces>
-              <gui:Value>1</gui:Value>
-            </Expression>
-            <Expression xsi:type="gui:SliderBuilder">
-              <gui:Name>B</gui:Name>
-              <gui:Enabled>true</gui:Enabled>
-              <gui:Visible>true</gui:Visible>
-              <gui:Font>Microsoft Sans Serif, 8.25pt</gui:Font>
-              <gui:Minimum>0</gui:Minimum>
-              <gui:Maximum>1</gui:Maximum>
-              <gui:DecimalPlaces>2</gui:DecimalPlaces>
-              <gui:Value>0</gui:Value>
-            </Expression>
-            <Expression xsi:type="GroupWorkflow">
-              <Name>Implement A/B Value</Name>
-              <Workflow>
-                <Nodes>
-                  <Expression xsi:type="WorkflowInput">
-                    <Name>Source1</Name>
-                  </Expression>
-                  <Expression xsi:type="WorkflowInput">
-                    <Name>Source2</Name>
-                  </Expression>
-                  <Expression xsi:type="WorkflowInput">
-                    <Name>Source3</Name>
-                  </Expression>
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="rx:CombineLatest" />
-                  </Expression>
-                  <Expression xsi:type="scr:ExpressionTransform">
-                    <scr:Name>Calculate Scale</scr:Name>
-                    <scr:Expression>1.0 / Math.Max(it.Item1 - it.Item2, 0.01)</scr:Expression>
-                  </Expression>
-                  <Expression xsi:type="PropertyMapping">
-                    <PropertyMappings>
-                      <Property Name="Scale" />
-                    </PropertyMappings>
-                  </Expression>
-                  <Expression xsi:type="scr:ExpressionTransform">
-                    <scr:Name>Calculate Shift</scr:Name>
-                    <scr:Expression>-it.Item2 * 255.0 / Math.Max(it.Item1 - it.Item2, 0.01)</scr:Expression>
-                  </Expression>
-                  <Expression xsi:type="PropertyMapping">
-                    <PropertyMappings>
-                      <Property Name="Shift" />
-                    </PropertyMappings>
-                  </Expression>
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="dsp:ConvertScale">
-                      <dsp:Depth xsi:nil="true" />
-                      <dsp:Scale>1</dsp:Scale>
-                      <dsp:Shift>-0</dsp:Shift>
-                    </Combinator>
-                  </Expression>
-                  <Expression xsi:type="WorkflowOutput" />
-                </Nodes>
-                <Edges>
-                  <Edge From="0" To="8" Label="Source1" />
-                  <Edge From="1" To="3" Label="Source1" />
-                  <Edge From="2" To="3" Label="Source2" />
-                  <Edge From="3" To="4" Label="Source1" />
-                  <Edge From="3" To="6" Label="Source1" />
-                  <Edge From="4" To="5" Label="Source1" />
-                  <Edge From="5" To="8" Label="Source2" />
-                  <Edge From="6" To="7" Label="Source1" />
-                  <Edge From="7" To="8" Label="Source3" />
-                  <Edge From="8" To="9" Label="Source1" />
                 </Edges>
               </Workflow>
             </Expression>
@@ -332,7 +359,7 @@
             </Expression>
             <Expression xsi:type="Combinator">
               <Combinator xsi:type="dsp:MatrixWriter">
-                <dsp:Path>..\data\experiment_results\test\2026-4-7\15-17-17\Miniscope\ucla-miniscope-v4-clock.raw</dsp:Path>
+                <dsp:Path>..\data\experiment_results\test\2026-11-30\17-41-41\Miniscope\ucla-miniscope-v4-clock.raw</dsp:Path>
                 <dsp:Suffix>None</dsp:Suffix>
                 <dsp:Overwrite>false</dsp:Overwrite>
                 <dsp:Layout>ColumnMajor</dsp:Layout>
@@ -390,7 +417,7 @@
                   </Expression>
                   <Expression xsi:type="Combinator">
                     <Combinator xsi:type="ffmpeg:VideoWriter">
-                      <ffmpeg:FileName>..\data\experiment_results\test\2026-4-14\18-2-2\Miniscope\.avi</ffmpeg:FileName>
+                      <ffmpeg:FileName>..\data\experiment_results\test\2026-11-30\17-41-41\Miniscope\.avi</ffmpeg:FileName>
                       <ffmpeg:Suffix>FileCount</ffmpeg:Suffix>
                       <ffmpeg:Overwrite>false</ffmpeg:Overwrite>
                       <ffmpeg:FrameRate>60</ffmpeg:FrameRate>
@@ -440,7 +467,7 @@
               </PropertyMappings>
             </Expression>
             <Expression xsi:type="io:CsvWriter">
-              <io:FileName>..\data\experiment_results\test\2026-4-14\17-46-46\Miniscope\port_status.csv</io:FileName>
+              <io:FileName>..\data\experiment_results\test\2026-11-30\17-41-41\Miniscope\port_status.csv</io:FileName>
               <io:Append>false</io:Append>
               <io:Overwrite>false</io:Overwrite>
               <io:Suffix>None</io:Suffix>
@@ -490,7 +517,7 @@
               </PropertyMappings>
             </Expression>
             <Expression xsi:type="io:CsvWriter">
-              <io:FileName>..\data\experiment_results\test\2026-4-14\17-46-46\Miniscope\bno055.csv</io:FileName>
+              <io:FileName>..\data\experiment_results\test\2026-11-30\17-41-41\Miniscope\bno055.csv</io:FileName>
               <io:Append>false</io:Append>
               <io:Overwrite>false</io:Overwrite>
               <io:Suffix>None</io:Suffix>
@@ -504,14 +531,14 @@
             <Edge From="3" To="4" Label="Source1" />
             <Edge From="3" To="21" Label="Source1" />
             <Edge From="4" To="5" Label="Source1" />
-            <Edge From="4" To="6" Label="Source2" />
+            <Edge From="4" To="9" Label="Source2" />
             <Edge From="4" To="31" Label="Source1" />
-            <Edge From="5" To="6" Label="Source1" />
-            <Edge From="6" To="9" Label="Source1" />
-            <Edge From="7" To="9" Label="Source2" />
-            <Edge From="7" To="13" Label="Source1" />
-            <Edge From="8" To="9" Label="Source3" />
-            <Edge From="8" To="16" Label="Source1" />
+            <Edge From="5" To="8" Label="Source1" />
+            <Edge From="6" To="8" Label="Source2" />
+            <Edge From="6" To="13" Label="Source1" />
+            <Edge From="7" To="8" Label="Source3" />
+            <Edge From="7" To="16" Label="Source1" />
+            <Edge From="8" To="9" Label="Source1" />
             <Edge From="9" To="10" Label="Source1" />
             <Edge From="10" To="19" Label="Source1" />
             <Edge From="11" To="12" Label="Source1" />
@@ -565,7 +592,6 @@
           </Edges>
         </Workflow>
       </Expression>
-      <Expression xsi:type="WorkflowOutput" />
     </Nodes>
     <Edges>
       <Edge From="0" To="2" Label="Source1" />
@@ -573,7 +599,6 @@
       <Edge From="2" To="3" Label="Source1" />
       <Edge From="3" To="5" Label="Source1" />
       <Edge From="4" To="5" Label="Source2" />
-      <Edge From="5" To="6" Label="Source1" />
     </Edges>
   </Workflow>
 </WorkflowBuilder>

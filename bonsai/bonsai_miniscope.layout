@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<VisualizerLayout Version="2.9.0">
+<VisualizerLayout Version="2.9.1">
   <WindowSettings Index="28">
     <NestedLayout>
       <WindowSettings Index="3">
@@ -106,18 +106,18 @@
       </WindowSettings>
     </NestedLayout>
   </WindowSettings>
-  <WindowSettings Index="40">
+  <WindowSettings Index="41">
     <NestedLayout>
       <WindowSettings Index="5">
         <NestedLayout>
           <WindowSettings Index="19">
             <Location>
-              <X>143</X>
-              <Y>146</Y>
+              <X>104</X>
+              <Y>208</Y>
             </Location>
             <Size>
-              <Width>566</Width>
-              <Height>713</Height>
+              <Width>585</Width>
+              <Height>732</Height>
             </Size>
             <VisualizerTypeName>Bonsai.Gui.TableLayoutPanelVisualizer</VisualizerTypeName>
             <VisualizerSettings>
@@ -142,7 +142,7 @@
                   <VisualizerSettings>
                     <GroupBoxVisualizer>
                       <MashupSettings>
-                        <Source>7</Source>
+                        <Source>6</Source>
                         <VisualizerTypeName>Bonsai.Gui.SliderVisualizer</VisualizerTypeName>
                         <VisualizerSettings>
                           <SliderVisualizer />
@@ -157,7 +157,7 @@
                   <VisualizerSettings>
                     <GroupBoxVisualizer>
                       <MashupSettings>
-                        <Source>8</Source>
+                        <Source>7</Source>
                         <VisualizerTypeName>Bonsai.Gui.SliderVisualizer</VisualizerTypeName>
                         <VisualizerSettings>
                           <SliderVisualizer />
