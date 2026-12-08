@@ -2,18 +2,33 @@
 <VisualizerLayout Version="2.9.1">
   <WindowSettings Index="28">
     <NestedLayout>
-      <WindowSettings Index="3">
+      <WindowSettings Index="26">
         <Location>
-          <X>1193</X>
-          <Y>140</Y>
+          <X>1400</X>
+          <Y>60</Y>
         </Location>
         <Size>
-          <Width>231</Width>
-          <Height>163</Height>
+          <Width>240</Width>
+          <Height>180</Height>
         </Size>
-        <VisualizerTypeName>Bonsai.Gui.ButtonVisualizer</VisualizerTypeName>
+        <VisualizerTypeName>Bonsai.Gui.TableLayoutPanelVisualizer</VisualizerTypeName>
         <VisualizerSettings>
-          <ButtonVisualizer />
+          <TableLayoutPanelVisualizer>
+            <MashupSettings>
+              <Source>5</Source>
+              <VisualizerTypeName>Bonsai.Gui.ButtonVisualizer</VisualizerTypeName>
+              <VisualizerSettings>
+                <ButtonVisualizer />
+              </VisualizerSettings>
+            </MashupSettings>
+            <MashupSettings>
+              <Source>25</Source>
+              <VisualizerTypeName>Bonsai.Gui.LabelVisualizer</VisualizerTypeName>
+              <VisualizerSettings>
+                <LabelVisualizer />
+              </VisualizerSettings>
+            </MashupSettings>
+          </TableLayoutPanelVisualizer>
         </VisualizerSettings>
       </WindowSettings>
     </NestedLayout>
@@ -22,12 +37,12 @@
     <NestedLayout>
       <WindowSettings Index="44">
         <Location>
-          <X>1189</X>
-          <Y>802</Y>
+          <X>1400</X>
+          <Y>750</Y>
         </Location>
         <Size>
-          <Width>493</Width>
-          <Height>160</Height>
+          <Width>460</Width>
+          <Height>120</Height>
         </Size>
         <VisualizerTypeName>Bonsai.Gui.GroupBoxVisualizer</VisualizerTypeName>
         <VisualizerSettings>
@@ -68,12 +83,12 @@
   </WindowSettings>
   <WindowSettings Index="30">
     <Location>
-      <X>1204</X>
-      <Y>307</Y>
+      <X>1400</X>
+      <Y>270</Y>
     </Location>
     <Size>
       <Width>366</Width>
-      <Height>489</Height>
+      <Height>450</Height>
     </Size>
     <VisualizerTypeName>Bonsai.Gui.PropertyGridVisualizer</VisualizerTypeName>
     <VisualizerSettings>
@@ -84,12 +99,12 @@
     <NestedLayout>
       <WindowSettings Index="16">
         <Location>
-          <X>698</X>
-          <Y>540</Y>
+          <X>700</X>
+          <Y>230</Y>
         </Location>
         <Size>
-          <Width>485</Width>
-          <Height>426</Height>
+          <Width>600</Width>
+          <Height>450</Height>
         </Size>
         <VisualizerTypeName>Bonsai.Gui.GroupBoxVisualizer</VisualizerTypeName>
         <VisualizerSettings>
@@ -125,12 +140,12 @@
         <NestedLayout>
           <WindowSettings Index="19">
             <Location>
-              <X>51</X>
-              <Y>146</Y>
+              <X>50</X>
+              <Y>150</Y>
             </Location>
             <Size>
-              <Width>638</Width>
-              <Height>785</Height>
+              <Width>608</Width>
+              <Height>870</Height>
             </Size>
             <VisualizerTypeName>Bonsai.Gui.TableLayoutPanelVisualizer</VisualizerTypeName>
             <VisualizerSettings>
